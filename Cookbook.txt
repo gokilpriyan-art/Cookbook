@@ -1,0 +1,15 @@
+const recipeForm = document.querySelector('#add-recipe-form');
+let recipes = JSON.parse(localStorage.getItem('recipes')) || [];
+
+recipeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('recipe-name').value;
+    const ingredients = document.getElementById('recipe-ingredients').value;
+    const method = document.getElementById('recipe-method').value;
+
+    const newRecipe = { name, ingredients, method };
+    recipes.push(newRecipe);
+    localStorage.setItem('recipes', JSON.stringify(recipes));
+    renderRecipes(); // Function to update the displayed recipe list
+    recipeForm.reset();
+});
